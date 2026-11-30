@@ -29,5 +29,6 @@ export class HelpCommand extends BaseCommand {
 
     ui.blank();
     ui.hint('  Run "stallion <command> --help" for command-specific options.');
+    ui.hint('  Run "stallion completion install" to enable TAB completion.');
   }
 }

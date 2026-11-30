@@ -33,6 +33,7 @@ const expectedOptions: CommandOption[] = [
     name: "platform",
     description: "The platform to publish the bundle to (android or ios)",
     required: true,
+    choices: PLATFORMS,
   },
   {
     name: "release-note",
