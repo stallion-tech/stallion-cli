@@ -5,6 +5,8 @@ export interface CommandOption {
   description: string;
   required?: boolean;
   defaultValue?: string;
+  /** Allowed values; used for shell completion only. */
+  choices?: readonly string[];
 }
 export interface CommandOptions {
   name: string;

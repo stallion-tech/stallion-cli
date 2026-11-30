@@ -8,6 +8,9 @@ import {
   getCommandMetadata,
   registeredCommands,
 } from "@decorators/command.decorator";
+import { complete } from "@/completion/complete";
+import { completionScript } from "@/completion/scripts";
+import { installCompletion } from "@/completion/install";
 import { showBanner, showWelcome } from "@/ui";
 import { ui } from "@/ui";
 import { getVersion } from "@utils/version";
@@ -80,22 +83,47 @@ program.on("command:*", (operands) => {
   process.exit(1);
 });
 
-// Bare `stallion` (no subcommand) shows the hero welcome screen.
-if (process.argv.slice(2).length === 0) {
-  showWelcome();
-  process.exit(0);
+// Shell completion entrypoints: not commander commands, so they stay out of help.
+const [entry, entryArg] = process.argv.slice(2, 4);
+if (entry === "__complete") {
+  let out = "";
+  try {
+    out = complete(process.argv.slice(3), getCommands())
+      .map((c) => c.value + (c.description ? `\t${c.description}` : "") + "\n")
+      .join("");
+  } catch {
+    out = "";
+  }
+  process.stdout.write(out, () => process.exit(0));
+} else if (entry === "completion") {
+  if (entryArg === "zsh" || entryArg === "bash") {
+    process.stdout.write(completionScript(entryArg), () => process.exit(0));
+  } else if (entryArg === "install") {
+    installCompletion();
+    process.exit();
+  } else {
+    process.stderr.write("Usage: stallion completion <zsh|bash|install>\n", () =>
+      process.exit(1)
+    );
+  }
+} else {
+  // Bare `stallion` (no subcommand) shows the hero welcome screen.
+  if (process.argv.slice(2).length === 0) {
+    showWelcome();
+    process.exit(0);
+  }
+
+  ["SIGINT", "SIGTERM", "SIGQUIT"].forEach((signal) =>
+    process.on(signal, () => {
+      process.exit(1);
+    })
+  );
+
+  process.on("exit", () => {
+    fs.readdirSync("./")
+      .filter((f) => f.includes("stallion-temp"))
+      .map((f) => rimraf.sync(f));
+  });
+
+  program.parse();
 }
-
-program.parse();
-
-["SIGINT", "SIGTERM", "SIGQUIT"].forEach((signal) =>
-  process.on(signal, () => {
-    process.exit(1);
-  })
-);
-
-process.on("exit", () => {
-  fs.readdirSync("./")
-    .filter((f) => f.includes("stallion-temp"))
-    .map((f) => rimraf.sync(f));
-});

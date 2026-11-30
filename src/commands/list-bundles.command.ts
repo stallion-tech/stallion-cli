@@ -4,6 +4,7 @@ import { ValidateUser } from "@decorators/validate-user.decorator";
 import { progress } from "@/utils/progress";
 import { ui } from "@/ui";
 import { ENDPOINTS } from "@/api/endpoints";
+import { PLATFORMS } from "@/utils/common";
 import {
   createCiApiClient,
   createUserApiClient,
@@ -20,7 +21,7 @@ const expectedOptions: CommandOption[] = [
   { name: "project-id", description: "Project id (prompts if omitted; required with --ci-token)", required: false },
   { name: "bucket", description: "Bucket name (prompts if omitted; --bucket or --bucket-id required with --ci-token)", required: false },
   { name: "bucket-id", description: "Bucket id (alternative to --bucket)", required: false },
-  { name: "platform", description: "Filter by platform (android|ios)", required: false },
+  { name: "platform", description: "Filter by platform (android|ios)", required: false, choices: PLATFORMS },
   { name: "limit", description: "Max bundles to show (default 15, max 30)", required: false },
   { name: "ci-token", description: "CI token (non-interactive; requires --project-id and --bucket/--bucket-id)", required: false },
   { name: "json", description: "Output raw JSON", required: false },
