@@ -12,6 +12,7 @@
   },
   "scripts": {
     "start": "ts-node -r tsconfig-paths/register src/index.ts",
+    "test": "node --test -r ts-node/register -r tsconfig-paths/register test/*.test.ts",
     "build": "rimraf ./dist && tsc && tsc-alias",
     "prep-release": "node scripts/prep-release.js",
     "pre-release-patch": "npm version prerelease --preid=alpha -f",

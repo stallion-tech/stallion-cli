@@ -4,6 +4,7 @@ import { ValidateUser } from "@decorators/validate-user.decorator";
 import { progress } from "@/utils/progress";
 import { promptSelect } from "@/utils/prompt";
 import { ENDPOINTS } from "@/api/endpoints";
+import { PLATFORMS } from "@/utils/common";
 import {
   createCiApiClient,
   createUserApiClient,
@@ -19,7 +20,7 @@ import { AppVersionSummary, ReleaseSummary } from "@/api/types";
 const expectedOptions: CommandOption[] = [
   { name: "org-id", description: "Organization id (prompts if omitted)", required: false },
   { name: "project-id", description: "Project id (prompts if omitted; required with --ci-token)", required: false },
-  { name: "platform", description: "Platform (android|ios); prompts if omitted", required: false },
+  { name: "platform", description: "Platform (android|ios); prompts if omitted", required: false, choices: PLATFORMS },
   { name: "app-version", description: "App version; prompts if omitted (required with --ci-token)", required: false },
   { name: "limit", description: "Max releases to show (default 15, max 30)", required: false },
   { name: "ci-token", description: "CI token (non-interactive; requires --project-id, --platform, --app-version)", required: false },

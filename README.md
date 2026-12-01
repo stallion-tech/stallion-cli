@@ -31,6 +31,32 @@ npm install -g stallion-cli
 yarn global add stallion-cli
 ```
 
+## Shell completion
+
+Stallion supports TAB completion of commands, flags, and `--platform` values in zsh and bash.
+
+To set it up automatically, run:
+
+```
+stallion completion install
+```
+
+The command adds the setup line to your shell's rc file. Restart the shell or source the rc file it names to enable completion.
+
+To set it up manually:
+
+- zsh: add `if command -v stallion >/dev/null; then eval "$(stallion completion zsh)"; fi` to `~/.zshrc`.
+- bash: add `if command -v stallion >/dev/null; then eval "$(stallion completion bash)"; fi` to `~/.bashrc`, or to `~/.bash_profile` on macOS.
+
+Example:
+
+```
+$ stallion l<TAB>
+list-buckets  list-bundles  list-patches  list-projects  list-releases  login  logout
+$ stallion list-bundles --platform <TAB>
+android  ios
+```
+
 ## Documentation
 
 Document contains installation steps and usage
